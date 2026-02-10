@@ -4,8 +4,12 @@ import LinearGradient from "react-native-linear-gradient";
 import ActionButton from '../ContentButtons/ActionButton'
 import CrescentComponent from "../assets/icons/crescent/CrescentComponent"
 import {Text, StyleSheet, View} from 'react-native'
+import { useNavigation } from "@react-navigation/native";
+
 
 function SignIn(){
+    const navigation = useNavigation()
+
     return(
         <View style={styles.container}>
             <Video 
@@ -24,14 +28,14 @@ function SignIn(){
             
             <View style={styles.overlay}>
                 <View style={styles.textContainer}>
-                    <CrescentComponent/>
+                    <CrescentComponent width={100} height={100}/>
                     <Text style={styles.textFormat}>Welcome to <Text style= {{fontWeight:700}}>Nested</Text></Text>
                 </View>
                 
                 <View style={styles.content}>
                     <ActionButton icons={true} text={"Sign in with Google"} />
                     <ActionButton icons={true} text={"Sign in with Apple"} />
-                    <ActionButton icons={true} text={"Continue with Email"} />
+                    <ActionButton icons={true} text={"Continue with Email"} onPress={() => navigation.navigate("CreateAccount",{context:"email"})} />
                     <Text style={styles.tos}>By continuing, you acknowledge that you understand and agree to our <Text style={styles.textLink}>Privacy Policy</Text> and <Text style={styles.textLink}>Terms of Use </Text> </Text>
                 </View>
             </View>
@@ -70,6 +74,7 @@ const styles = StyleSheet.create({
         ...StyleSheet.absoluteFillObject,
     },
     content:{
+        marginTop: "auto",
         alignItems: "center",
         gap: 18,
         width: "86%",

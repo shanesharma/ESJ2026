@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
         maxHeight: 50,
 
         borderRadius: 10000,
-        backgroundColor: "rgba(211, 207, 196, 0.60);"
+        backgroundColor: "rgba(255, 255, 255, 0.89);"
     }
 })
 

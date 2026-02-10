@@ -1,7 +1,7 @@
 import { Text, StyleSheet, View, TouchableOpacity } from 'react-native'
 import React, { Component, useMemo, useState } from 'react'
 import { s, verticalScale } from 'react-native-size-matters'
-import { Link, useNavigation } from '@react-navigation/native'
+import { Link, StackActions, useNavigation } from '@react-navigation/native'
 import BackButton from "../ContentButtons/BackButton"
 import CrescentComponent from "../assets/icons/crescent/CrescentComponent"
 import ActionButton from '../ContentButtons/ActionButton'
@@ -91,7 +91,7 @@ export default function CreateAccount() {
         <ActionButton text={'Create Account'} onPress={() => {
           setSubmit(true)
         }}/>
-        <Text style={styles.footer_text}>Already have an account? <Link screen={'Login'} style={styles.link}>Login</Link></Text>
+        <Text style={styles.footer_text}>Already have an account? <Link to="#" action={StackActions.replace('Login')} style={styles.link}>Login</Link></Text>
       </View>
 
     </View>

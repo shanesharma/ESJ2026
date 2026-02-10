@@ -1,34 +1,38 @@
 import React from "react";
-import { View, Button} from "react-native";
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import SignIn from "./src/pages/SignIn"
-import CreateAccount from "./src/pages/CreateAccount"
-import Login from "./src/pages/Login"
-import Loading from "./src/pages/Loading"
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-const Stack = createNativeStackNavigator();
+import Loading from "./src/pages/Loading";
+import SignIn from "./src/pages/SignIn";
+import CreateAccount from "./src/pages/CreateAccount";
+import Login from "./src/pages/Login";
 
-function RootStack() {
+const Root = createNativeStackNavigator();
+const App = createNativeStackNavigator();
+
+function AppStack({ route }) {
+  const initialRoute = route?.params?.initialRoute ?? "SignIn";
+
   return (
-    <Stack.Navigator
-      screenOptions={{
-        headerShown : false
-      }}
-    >
-      <Stack.Screen name="Loading" component={Loading} />
-      <Stack.Screen name="SignIn" component={SignIn} />
-      <Stack.Screen name="CreateAccount" component={CreateAccount} />
-      <Stack.Screen name="Login" component={Login} />
-    </Stack.Navigator>
+    <App.Navigator screenOptions={{ headerShown: false }}>
+      <App.Screen name="SignIn" component={SignIn} />
+      <App.Screen name="CreateAccount" component={CreateAccount} />
+      <App.Screen name="Login" component={Login} />
+    </App.Navigator>
   );
 }
 
-export default function App() {
-
+export default function AppRoot() {
   return (
     <NavigationContainer>
-      <RootStack />
+      <Root.Navigator screenOptions={{ headerShown: false }}>
+        <Root.Screen name="Loading" component={Loading} initialParams={{ navigateTo: 'SignIn'}} />
+        <Root.Screen
+          name="App"
+          component={AppStack}
+          options={{ animation: "fade" }}
+        />
+      </Root.Navigator>
     </NavigationContainer>
   );
 }

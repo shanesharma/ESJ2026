@@ -35,7 +35,7 @@ function SignIn(){
                 <View style={styles.content}>
                     <ActionButton icons={true} text={"Sign in with Google"} />
                     <ActionButton icons={true} text={"Sign in with Apple"} />
-                    <ActionButton icons={true} text={"Continue with Email"} onPress={() => navigation.navigate("Login",{context:"email"})} />
+                    <ActionButton icons={true} text={"Continue with Email"} onPress={() => navigation.navigate("CreateAccount",{context:"email"})} />
                     <Text style={styles.tos}>By continuing, you acknowledge that you understand and agree to our <Text style={styles.textLink}>Privacy Policy</Text> and <Text style={styles.textLink}>Terms of Use </Text> </Text>
                 </View>
             </View>

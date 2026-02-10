@@ -4,10 +4,10 @@ import BackArrow from "../assets/icons/BackArrow.JSX";
 import { useNavigation } from "@react-navigation/native";
 
 
-const BackButton = () => {
+const BackButton = ({onPress}) => {
     const navigation = useNavigation()
     return (
-        <Pressable style = {styles.container} onPress={() => navigation.goBack()}>
+        <Pressable style = {styles.container} onPress={() => onPress ? onPress() : navigation.goBack()}>
             <BackArrow/>
         </Pressable>
     )

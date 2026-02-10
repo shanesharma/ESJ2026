@@ -1,7 +1,7 @@
 import { Text, StyleSheet, View, TouchableOpacity } from 'react-native'
 import React, { Component, useMemo, useState } from 'react'
 import { s, verticalScale } from 'react-native-size-matters'
-import { useNavigation } from '@react-navigation/native'
+import { Link, useNavigation } from '@react-navigation/native'
 import BackButton from "../ContentButtons/BackButton"
 import CrescentComponent from "../assets/icons/crescent/CrescentComponent"
 import ActionButton from '../ContentButtons/ActionButton'
@@ -10,6 +10,7 @@ import BoolField from "../components/BoolField"
 
 
 export default function CreateAccount() {
+  const navigator = useNavigation()
   const [Email, setEmail] = useState("")
   const [Password, setPassword] = useState("")
   const [ConfirmPassword, setConfirmPassword] = useState("")
@@ -17,7 +18,6 @@ export default function CreateAccount() {
   const [Submit, setSubmit] = useState(false)
 
   const errors = useMemo(() => {
-    console.log(Submit)
     if (Submit) {
       const e = {}
       const password = Password && Password.trim().replaceAll(" ","") || ""
@@ -91,7 +91,7 @@ export default function CreateAccount() {
         <ActionButton text={'Create Account'} onPress={() => {
           setSubmit(true)
         }}/>
-        <Text style={styles.footer_text}>Already have an account? <Text style={styles.link}>Login</Text></Text>
+        <Text style={styles.footer_text}>Already have an account? <Link screen={'Login'} style={styles.link}>Login</Link></Text>
       </View>
 
     </View>

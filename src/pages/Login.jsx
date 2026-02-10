@@ -5,6 +5,7 @@ import BackButton from '../ContentButtons/BackButton'
 import CrescentComponent from '../assets/icons/crescent/CrescentComponent'
 import Field from '../components/Field'
 import ActionButton from '../ContentButtons/ActionButton'
+import { Link } from '@react-navigation/native'
 
 
 const Login = () => {
@@ -50,7 +51,7 @@ const Login = () => {
                 <ActionButton text={'Login'} onPress={() => {
                     setSubmit(true)
                 }}/>
-                <Text style={styles.footer_text}>Don't have an account? <Text style={styles.link}>Sign up</Text></Text>
+                {/* <Text style={styles.footer_text}>Don't have an account? <Link screen={'CreateAccount'} style={styles.link}>Sign up</Link></Text> */}
             </View>
             
         </View>

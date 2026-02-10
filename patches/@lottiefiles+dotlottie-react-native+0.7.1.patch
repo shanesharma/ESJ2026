@@ -1,0 +1,13 @@
+diff --git a/node_modules/@lottiefiles/dotlottie-react-native/ios/DotlottieReactNativeViewManager.swift b/node_modules/@lottiefiles/dotlottie-react-native/ios/DotlottieReactNativeViewManager.swift
+index d6f484a..014ea70 100644
+--- a/node_modules/@lottiefiles/dotlottie-react-native/ios/DotlottieReactNativeViewManager.swift
++++ b/node_modules/@lottiefiles/dotlottie-react-native/ios/DotlottieReactNativeViewManager.swift
+@@ -128,7 +128,7 @@ import SwiftUI
+ 
+      // Unsubscribe state machine observer if it exists
+      if let stateMachineObserver = self.stateMachineObserver, let animation = self.animation {
+-       _ = animation.stateMachineUnSubscribe(observer: stateMachineObserver)
++       _ = animation.stateMachineUnsubscribe(stateMachineObserver)
+      }
+ 
+     self.observer = nil

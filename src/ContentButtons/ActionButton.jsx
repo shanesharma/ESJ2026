@@ -2,7 +2,7 @@ import React ,{useState} from 'react';
 
 import {Image, Pressable, Text,StyleSheet} from 'react-native';
 
-function ActionButton({isDisabled, text, icons}){
+function ActionButton({isDisabled, text, icons, onPress}){
 
     return (
         <Pressable
@@ -11,6 +11,7 @@ function ActionButton({isDisabled, text, icons}){
             pressed && styles.pressed,
             isDisabled && styles.disabled
           ]}
+          onPress={onPress ? onPress : null}
         >
           {icons && (
             <Image

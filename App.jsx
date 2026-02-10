@@ -1,32 +1,30 @@
 import React from "react";
-import { View, Button, Platform, DeviceEventEmitter, NativeModules } from "react-native";
-import {BleManager} from "react-native-ble-plx";
+import { View, Button} from "react-native";
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import SignIn from "./src/pages/SignIn"
+import CreateAccount from "./src/pages/CreateAccount"
 
-const manager = new BleManager()
+const Stack = createNativeStackNavigator();
+
+function RootStack() {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerShown : false
+      }}
+    >
+      <Stack.Screen name="SignIn" component={SignIn} />
+      <Stack.Screen name="CreateAccount" component={CreateAccount} />
+    </Stack.Navigator>
+  );
+}
 
 export default function App() {
-  async function BLEScan() {
-
-    manager.startDeviceScan(null, null, (error, device) => {
-      if (error) {
-        // Handle error (scanning will be stopped automatically)
-        return
-      }
-  
-      // Check if it is a device you are looking for based on advertisement data
-      // or other criteria.
-      console.log(device)
-        // Stop scanning as it's not necessary if you are scanning for one device.
-  
-        // Proceed with connection.
-
-    })
-   
-  }
 
   return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Button onPress={BLEScan} title="suppp" />
-    </View>
+    <NavigationContainer>
+      <RootStack />
+    </NavigationContainer>
   );
 }

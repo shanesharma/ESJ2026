@@ -41,7 +41,6 @@ export default function CreateAccount() {
 
 
   const onTextChange = () => {
-    console.log('TEXT CHANGE')
     setSubmit(false)
   }
 
@@ -90,7 +89,6 @@ export default function CreateAccount() {
       {/* Footer */}
       <View style={styles.footer}>
         <ActionButton text={'Create Account'} onPress={() => {
-          console.log('PRESSED')
           setSubmit(true)
         }}/>
         <Text style={styles.footer_text}>Already have an account? <Text style={styles.link}>Login</Text></Text>

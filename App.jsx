@@ -4,6 +4,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import SignIn from "./src/pages/SignIn"
 import CreateAccount from "./src/pages/CreateAccount"
+import Login from "./src/pages/Login"
 
 const Stack = createNativeStackNavigator();
 
@@ -16,6 +17,7 @@ function RootStack() {
     >
       <Stack.Screen name="SignIn" component={SignIn} />
       <Stack.Screen name="CreateAccount" component={CreateAccount} />
+      <Stack.Screen name="Login" component={Login} />
     </Stack.Navigator>
   );
 }

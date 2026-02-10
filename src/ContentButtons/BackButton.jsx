@@ -2,12 +2,14 @@ import React from "react";
 
 import { Pressable, StyleSheet} from "react-native";
 import BackArrow from "../assets/icons/BackArrow.JSX";
+import { useNavigation } from "@react-navigation/native";
 
 function BackButton()
-{
-    <Pressable style = {styles.container}>
+{   
+    const navigation = useNavigation()
+    return (<Pressable style = {styles.container} onPress={() => navigation.goBack()}>
         <BackArrow></BackArrow>
-    </Pressable>
+    </Pressable>)
 }
 
 const styles = StyleSheet.create({

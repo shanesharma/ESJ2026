@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-
+import BLE from "./src/functionality/BLE"
 import Loading from "./src/pages/Loading";
 import SignIn from "./src/pages/SignIn";
 import CreateAccount from "./src/pages/CreateAccount";
@@ -23,6 +23,9 @@ function AppStack({ route }) {
 }
 
 export default function AppRoot() {
+
+  BLE.BleInit()
+
   return (
     <NavigationContainer>
       <Root.Navigator screenOptions={{ headerShown: false }}>

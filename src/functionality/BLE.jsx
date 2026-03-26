@@ -121,8 +121,10 @@ class BLE_Device {
                 
                 this.helpRequest = [
                     state,
-                    new Date()
+                    new Date().getTime()
                 ]
+
+                console.log("Help Request Updated:", this.helpRequest)
 
                 return [true,this.helpRequest]
             }
@@ -155,6 +157,12 @@ async function init() {
             const ble_device = new BLE_Device(device.id)
             ble_device.connect().then(() => {
                 console.log(`New Device Connected: ${device.id}`)
+                ble_device.readHelpRequest().then(([success,helpRequest]) => {
+                    if (success) {
+                        console.log(`Help Request from ${device.id}:`, helpRequest);
+                    }
+                })
+                console.log(ble_device)
             })
         }
     })
